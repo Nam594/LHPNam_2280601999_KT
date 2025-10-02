@@ -1,0 +1,107 @@
+// Test file for API endpoints
+// Sử dụng với REST Client extension hoặc Postman
+
+### 1. Tạo Role mới
+POST http://localhost:3000/api/roles
+Content-Type: application/json
+
+{
+  "name": "Manager",
+  "description": "Manager role with team management access"
+}
+
+###
+
+### 2. Lấy tất cả Roles
+GET http://localhost:3000/api/roles
+
+###
+
+### 3. Lấy Role theo ID (thay ROLE_ID bằng ID thực)
+GET http://localhost:3000/api/roles/ROLE_ID
+
+###
+
+### 4. Cập nhật Role
+PUT http://localhost:3000/api/roles/ROLE_ID
+Content-Type: application/json
+
+{
+  "description": "Updated description"
+}
+
+###
+
+### 5. Tạo User mới (thay ROLE_ID bằng ID role thực)
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "username": "testuser1",
+  "password": "password123",
+  "email": "testuser1@example.com",
+  "fullName": "Test User One",
+  "role": "ROLE_ID"
+}
+
+###
+
+### 6. Lấy tất cả Users
+GET http://localhost:3000/api/users
+
+###
+
+### 7. Tìm kiếm Users theo username
+GET http://localhost:3000/api/users?username=admin
+
+###
+
+### 8. Tìm kiếm Users theo fullName
+GET http://localhost:3000/api/users?fullName=Nam
+
+###
+
+### 9. Tìm kiếm Users với pagination
+GET http://localhost:3000/api/users?page=1&limit=5
+
+###
+
+### 10. Lấy User theo ID
+GET http://localhost:3000/api/users/id/USER_ID
+
+###
+
+### 11. Lấy User theo username
+GET http://localhost:3000/api/users/username/lhpnam
+
+###
+
+### 12. Kích hoạt User (chuyển status về true)
+POST http://localhost:3000/api/users/activate
+Content-Type: application/json
+
+{
+  "email": "lhpnam@example.com",
+  "username": "lhpnam"
+}
+
+###
+
+### 13. Cập nhật User
+PUT http://localhost:3000/api/users/USER_ID
+Content-Type: application/json
+
+{
+  "fullName": "Updated Full Name",
+  "avatarUrl": "https://example.com/avatar.jpg"
+}
+
+###
+
+### 14. Xóa mềm User
+DELETE http://localhost:3000/api/users/USER_ID
+
+###
+
+### 15. Xóa mềm Role
+DELETE http://localhost:3000/api/roles/ROLE_ID
